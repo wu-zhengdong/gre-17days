@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17天搞定GRE - UI原型展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .prototype-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #4a5568;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .screens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(375px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .screen-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .screen-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .phone-frame {
+            background: #000;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        /* Status bar */
+        .status-bar {
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 15px;
+        }
+
+        .time {
+            font-weight: 600;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .phone-screen {
+            background: #ffffff;
+            border-radius: 30px;
+            overflow: hidden;
+            height: 800px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header - List Progress */
+        .header {
+            padding: 18px 24px 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .list-progress {
+            font-size: 19px;
+            font-weight: 700;
+            color: #2d3748;
+            letter-spacing: 0.3px;
+        }
+
+        /* Mode Toggle (右上角) */
+        .mode-toggle {
+            display: flex;
+            background: #f7fafc;
+            border-radius: 20px;
+            padding: 4px;
+            font-size: 13px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .mode-btn {
+            padding: 6px 14px;
+            border-radius: 16px;
+            border: none;
+            background: transparent;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Word List */
+        .word-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+            background: #ffffff;
+        }
+
+        /* Custom Scrollbar */
+        .word-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .word-list::-webkit-scrollbar-track {
+            background: #f7fafc;
+        }
+
+        .word-list::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 3px;
+        }
+
+        .word-list::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+
+        .info-screen::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .info-screen::-webkit-scrollbar-track {
+            background: #f7fafc;
+        }
+
+        .info-screen::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 3px;
+        }
+
+        .info-screen::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+
+        .word-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: start;
+            transition: background 0.2s;
+        }
+
+        .word-item:last-child {
+            border-bottom: none;
+        }
+
+        .word-item:hover {
+            background: #f9fafb;
+            margin: 0 -20px;
+            padding: 14px 20px;
+            border-radius: 8px;
+        }
+
+        /* Left Column - English + Phonetic */
+        .word-left {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .word-english {
+            font-size: 21px;
+            font-weight: 700;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+            line-height: 1.3;
+        }
+
+        .word-english:hover {
+            color: #5a67d8;
+        }
+
+        .word-english:active {
+            transform: scale(0.98);
+        }
+
+        .word-phonetic {
+            font-size: 14px;
+            color: #a0aec0;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        /* Right Column - Chinese + Icon */
+        .word-right {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            padding-top: 3px;
+        }
+
+        .word-chinese {
+            font-size: 16px;
+            color: #2d3748;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .word-chinese.hidden-review {
+            display: none;
+        }
+
+        .image-icon {
+            font-size: 20px;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .image-icon:hover {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        /* Empty state for review mode */
+        .word-right.empty {
+            min-height: 40px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .word-right.empty:hover {
+            background: #f7fafc;
+            border-radius: 6px;
+            margin: -4px -8px;
+            padding: 4px 8px;
+        }
+
+        /* Pagination */
+        .pagination {
+            padding: 18px 24px;
+            border-top: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            background: linear-gradient(to top, #ffffff 0%, #fafafa 100%);
+            box-shadow: 0 -1px 3px rgba(0,0,0,0.03);
+        }
+
+        .pagination-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.12);
+        }
+
+        .pagination-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+        }
+
+        .pagination-btn:active {
+            transform: scale(0.95);
+        }
+
+        .pagination-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            min-width: 70px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            z-index: 100;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            max-width: 90%;
+            max-height: 70%;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-image {
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modal-emoji {
+            font-size: 90px;
+            margin-bottom: 24px;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-word {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-meaning {
+            font-size: 18px;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.7;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            font-size: 26px;
+            color: #667eea;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: all 0.3s;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+            background: #667eea;
+            color: white;
+        }
+
+        /* Info Screen */
+        .info-screen {
+            background: #ffffff;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .info-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .info-section {
+            margin-bottom: 28px;
+        }
+
+        .info-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.8;
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-section li:before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .highlight-box h4 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .highlight-box p {
+            color: #2d3748;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Revealed state for review mode */
+        .word-item.revealed {
+            background: #eef2ff;
+            margin: 0 -20px;
+            padding: 14px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.08);
+        }
+
+        /* Smooth transitions */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .screens-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .phone-screen {
+                height: 667px;
+            }
+
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .word-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .word-left {
+                padding-bottom: 8px;
+                border-bottom: 1px dashed #e2e8f0;
+            }
+
+            .word-right {
+                padding-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="prototype-container">
+        <h1>17天搞定GRE词汇 - UI原型展示</h1>
+        <p class="subtitle">Light Mode | 简洁高效的学习体验</p>
+
+        <div class="screens-grid">
+            <!-- Screen 1: Learning Mode (中英文) -->
+            <div class="screen-wrapper">
+                <div class="screen-title">1. 学习模式（中英文）</div>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <div class="time">23:41</div>
+                        <div class="status-icons">
+                            <span>::::</span>
+                            <span>📶</span>
+                            <span>🔋 39%</span>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen">
+                        <!-- Header -->
+                        <div class="header">
+                            <div class="list-progress">List 03 / 17</div>
+                            <div class="mode-toggle">
+                                <button class="mode-btn active">中英文</button>
+                                <button class="mode-btn">英文</button>
+                            </div>
+                        </div>
+
+                        <!-- Word List -->
+                        <div class="word-list">
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">mechanics</div>
+                                    <div class="word-phonetic">[məˈkænɪks]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 机修工，运作方式，机械学，力学</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">tangible</div>
+                                    <div class="word-phonetic">[ˈtændʒəbl]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 有形的，可触摸的</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">aesthetic</div>
+                                    <div class="word-phonetic">[esˈθetɪk]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 美学的，审美的</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">contemplate</div>
+                                    <div class="word-phonetic">[ˈkɑntəmpleɪt]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">v. 沉思，考虑，打算</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">arbitrary</div>
+                                    <div class="word-phonetic">[ˈɑrbɪtreri]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 任意的，专断的，武断的</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">scaffold</div>
+                                    <div class="word-phonetic">[ˈskæfəld]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 脚手架，绞刑台</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">homogeneous</div>
+                                    <div class="word-phonetic">[ˌhoʊməˈdʒiːniəs]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 同类的，同质的，均匀的</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">propaganda</div>
+                                    <div class="word-phonetic">[ˌprɑpəˈɡændə]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 宣传，鼓吹</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">curator</div>
+                                    <div class="word-phonetic">[kjʊˈreɪtər]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 馆长，管理者，策展人</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">manifest</div>
+                                    <div class="word-phonetic">[ˈmænɪfest]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 明显的; v. 显示，表明</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination">
+                            <button class="pagination-btn">←</button>
+                            <span class="pagination-text">5 / 9</span>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 2: Review Mode - Initial State -->
+            <div class="screen-wrapper">
+                <div class="screen-title">2. 复习模式（英文）- 初始状态</div>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <div class="time">23:41</div>
+                        <div class="status-icons">
+                            <span>::::</span>
+                            <span>📶</span>
+                            <span>🔋 39%</span>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen">
+                        <div class="header">
+                            <div class="list-progress">List 03 / 17</div>
+                            <div class="mode-toggle">
+                                <button class="mode-btn">中英文</button>
+                                <button class="mode-btn active">英文</button>
+                            </div>
+                        </div>
+
+                        <div class="word-list">
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">mechanics</div>
+                                    <div class="word-phonetic">[məˈkænɪks]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">tangible</div>
+                                    <div class="word-phonetic">[ˈtændʒəbl]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">aesthetic</div>
+                                    <div class="word-phonetic">[esˈθetɪk]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">contemplate</div>
+                                    <div class="word-phonetic">[ˈkɑntəmpleɪt]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">arbitrary</div>
+                                    <div class="word-phonetic">[ˈɑrbɪtreri]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">scaffold</div>
+                                    <div class="word-phonetic">[ˈskæfəld]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">homogeneous</div>
+                                    <div class="word-phonetic">[ˌhoʊməˈdʒiːniəs]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">propaganda</div>
+                                    <div class="word-phonetic">[ˌprɑpəˈɡændə]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">curator</div>
+                                    <div class="word-phonetic">[kjʊˈreɪtər]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">manifest</div>
+                                    <div class="word-phonetic">[ˈmænɪfest]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">←</button>
+                            <span class="pagination-text">5 / 9</span>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 3: Review Mode - Chinese Revealed -->
+            <div class="screen-wrapper">
+                <div class="screen-title">3. 复习模式 - 点击后显示中文+图标</div>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <div class="time">23:41</div>
+                        <div class="status-icons">
+                            <span>::::</span>
+                            <span>📶</span>
+                            <span>🔋 39%</span>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen">
+                        <div class="header">
+                            <div class="list-progress">List 03 / 17</div>
+                            <div class="mode-toggle">
+                                <button class="mode-btn">中英文</button>
+                                <button class="mode-btn active">英文</button>
+                            </div>
+                        </div>
+
+                        <div class="word-list">
+                            <div class="word-item revealed">
+                                <div class="word-left">
+                                    <div class="word-english">mechanics</div>
+                                    <div class="word-phonetic">[məˈkænɪks]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 机修工，运作方式，机械学，力学</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">tangible</div>
+                                    <div class="word-phonetic">[ˈtændʒəbl]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item revealed">
+                                <div class="word-left">
+                                    <div class="word-english">aesthetic</div>
+                                    <div class="word-phonetic">[esˈθetɪk]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 美学的，审美的</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">contemplate</div>
+                                    <div class="word-phonetic">[ˈkɑntəmpleɪt]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">arbitrary</div>
+                                    <div class="word-phonetic">[ˈɑrbɪtreri]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item revealed">
+                                <div class="word-left">
+                                    <div class="word-english">scaffold</div>
+                                    <div class="word-phonetic">[ˈskæfəld]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 脚手架，绞刑台</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">homogeneous</div>
+                                    <div class="word-phonetic">[ˌhoʊməˈdʒiːniəs]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item revealed">
+                                <div class="word-left">
+                                    <div class="word-english">propaganda</div>
+                                    <div class="word-phonetic">[ˌprɑpəˈɡændə]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 宣传，鼓吹</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">curator</div>
+                                    <div class="word-phonetic">[kjʊˈreɪtər]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">manifest</div>
+                                    <div class="word-phonetic">[ˈmænɪfest]</div>
+                                </div>
+                                <div class="word-right empty"></div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">←</button>
+                            <span class="pagination-text">5 / 9</span>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 4: Image Modal -->
+            <div class="screen-wrapper">
+                <div class="screen-title">4. 图片联想记忆弹窗</div>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <div class="time">23:41</div>
+                        <div class="status-icons">
+                            <span>::::</span>
+                            <span>📶</span>
+                            <span>🔋 39%</span>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen">
+                        <div class="header">
+                            <div class="list-progress">List 03 / 17</div>
+                            <div class="mode-toggle">
+                                <button class="mode-btn active">中英文</button>
+                                <button class="mode-btn">英文</button>
+                            </div>
+                        </div>
+
+                        <div class="word-list">
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">mechanics</div>
+                                    <div class="word-phonetic">[məˈkænɪks]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">n. 机修工，运作方式，机械学，力学</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+
+                            <div class="word-item">
+                                <div class="word-left">
+                                    <div class="word-english">tangible</div>
+                                    <div class="word-phonetic">[ˈtændʒəbl]</div>
+                                </div>
+                                <div class="word-right">
+                                    <div class="word-chinese">adj. 有形的，可触摸的</div>
+                                    <span class="image-icon">🖼</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">←</button>
+                            <span class="pagination-text">5 / 9</span>
+                            <button class="pagination-btn">→</button>
+                        </div>
+
+                        <!-- Modal -->
+                        <div class="modal-overlay">
+                            <button class="modal-close">×</button>
+                            <div class="modal-content">
+                                <div class="modal-image">
+                                    <div class="modal-emoji">🔧⚙️</div>
+                                    <div class="modal-word">mechanics</div>
+                                    <div class="modal-meaning">n. 机修工，运作方式，机械学，力学</div>
+                                    <div style="margin-top: 25px; font-size: 13px; opacity: 0.85;">
+                                        点击中文释义或🖼图标查看联想记忆图片
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 5: Interaction Guide -->
+            <div class="screen-wrapper">
+                <div class="screen-title">5. 核心交互说明</div>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <div class="time">23:41</div>
+                        <div class="status-icons">
+                            <span>::::</span>
+                            <span>📶</span>
+                            <span>🔋 39%</span>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen">
+                        <div class="info-screen">
+                            <div class="info-title">核心交互逻辑</div>
+
+                            <div class="info-section">
+                                <h3>📚 学习模式（中英文）</h3>
+                                <ul>
+                                    <li>左栏：英文单词+音标（垂直排列）</li>
+                                    <li>右栏：中文释义+🖼图标</li>
+                                    <li>点击英文单词 → 播放发音</li>
+                                    <li>点击中文释义 → 弹出图片模态框</li>
+                                    <li>点击🖼图标 → 弹出图片模态框</li>
+                                    <li>两栏布局，自然分割，无分隔符</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>🔍 复习模式（英文）</h3>
+                                <ul>
+                                    <li>初始左栏显示英文和音标，右栏纯空白</li>
+                                    <li>点击英文 → 播放发音</li>
+                                    <li>点击右侧空白区域 → toggle显示/隐藏中文</li>
+                                    <li>显示中文时🖼图标出现在右侧</li>
+                                    <li>点击🖼图标 → 弹出图片</li>
+                                    <li>再次点击释义区域 → 中文消失，回到空白</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>📄 翻页系统</h3>
+                                <ul>
+                                    <li>顶部：List 03 / 17（当前list/总list数）</li>
+                                    <li>底部：5 / 9（当前页/总页数）</li>
+                                    <li>左右滑动或点击箭头翻页</li>
+                                    <li>每页显示10个单词，一屏内无需滚动</li>
+                                    <li>紧凑布局优化，高效学习体验</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>🎛️ 模式切换（右上角）</h3>
+                                <ul>
+                                    <li>中英文模式 = 学习模式</li>
+                                    <li>英文模式 = 复习模式</li>
+                                    <li>0.3s淡入淡出动画</li>
+                                    <li>切换后保持当前页面位置</li>
+                                </ul>
+                            </div>
+
+                            <div class="highlight-box">
+                                <h4>💡 设计理念</h4>
+                                <p>"最少的干扰，最高的学习流畅度。" 让用户在整个17天循环中，能以最少操作进入心流学习状态。紧凑布局、清晰交互、视觉化记忆。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 6: Visual Design Guide -->
+            <div class="screen-wrapper">
+                <div class="screen-title">6. 视觉设计规范</div>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <div class="time">23:41</div>
+                        <div class="status-icons">
+                            <span>::::</span>
+                            <span>📶</span>
+                            <span>🔋 39%</span>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen">
+                        <div class="info-screen">
+                            <div class="info-title">视觉规范</div>
+
+                            <div class="info-section">
+                                <h3>🎨 颜色系统</h3>
+                                <ul>
+                                    <li>主色调：#667eea（紫蓝色）</li>
+                                    <li>英文单词：#667eea 加粗</li>
+                                    <li>中文释义：#2d3748 深灰</li>
+                                    <li>音标：#a0aec0 浅灰</li>
+                                    <li>背景：#ffffff 白色</li>
+                                    <li>分隔线：#e2e8f0 浅灰</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>📝 文字规范</h3>
+                                <ul>
+                                    <li>英文单词：20px，700 bold</li>
+                                    <li>中文释义：16px，400 regular</li>
+                                    <li>音标：14px，italic</li>
+                                    <li>List标题：18px，700 bold</li>
+                                    <li>页码：18px，600 semibold</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>📐 布局结构</h3>
+                                <ul>
+                                    <li>Grid两栏布局：左右各占50%</li>
+                                    <li>左栏：英文（加粗）+ 音标（下方）</li>
+                                    <li>右栏：中文释义 + 图标</li>
+                                    <li>栏间距：20px，自然分割</li>
+                                    <li>无分隔符"|"，保持简洁</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>🖼️ 图标系统</h3>
+                                <ul>
+                                    <li>图片icon（🖼）：20px，60%透明度</li>
+                                    <li>仅在中文显示时出现</li>
+                                    <li>位于右栏，中文释义右侧</li>
+                                    <li>hover时透明度100%并放大1.1倍</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>✨ 动画效果</h3>
+                                <ul>
+                                    <li>模式切换：0.3s淡入淡出</li>
+                                    <li>中文toggle：下滑展开/折叠</li>
+                                    <li>图片弹出：中心放大+遮罩层</li>
+                                    <li>list切换：水平翻页动画</li>
+                                    <li>按钮hover：放大1.05倍</li>
+                                </ul>
+                            </div>
+
+                            <div class="highlight-box">
+                                <h4>📐 布局原则</h4>
+                                <p>紧凑优化布局，一屏完整显示10个单词，无需滚动。合理的行距和留白确保可读性。清晰的视觉层级引导用户视线从英文到中文再到图标。复习模式右侧纯空白设计，减少干扰，提升专注度。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; color: #4a5568; font-size: 14px; margin-top: 40px; padding: 30px 0;">
+            <p style="font-size: 18px; margin-bottom: 10px; font-weight: 600;">17天搞定GRE词汇 - Mobile UI Prototype</p>
+            <p style="opacity: 0.8;">Light Mode | 紧凑布局 | 10词一屏 | 纯空白设计 | 简洁高效</p>
+            <p style="margin-top: 15px; font-size: 13px; opacity: 0.7;">基于 README 需求设计 | Next.js + Tailwind CSS</p>
+        </div>
+    </div>
+</body>
+</html>
